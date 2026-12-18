@@ -42,6 +42,7 @@
             <span class="chip">${icon(pl ? pl.id : p.icon)}${esc(pillarLabel)}</span>
             <h1>${esc(p.name)}</h1>
             <p class="line">${esc(p.line)}</p>
+            ${p.card ? `<div class="stats dark">${p.card.stats.map(s => `<div><b>${esc(s.v)}</b><span>${esc(s.l)}</span></div>`).join('')}</div>` : ''}
             <ul class="meta"><li><b>Role</b>${esc(p.role)}</li><li><b>When</b>${esc(p.when)}</li><li><b>Context</b>${esc(p.org)}</li></ul>
           </div>
           ${p.cover ? `<div class="case-pic"><img src="${esc(p.cover)}" alt="Cover of the ${esc(p.name)} case study"></div>`

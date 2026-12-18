@@ -48,6 +48,11 @@ window.PROJECTS = [
   /* ───────────── FINTECH ───────────── */
   {
     id: "rule-watch",
+    card: {
+      problem: "A decree changes every client's payroll at once, and it is applied by hand.",
+      built: "AI-drafted, counsel-approved rule packs with an impact preview, one-click approval and undo.",
+      stats: [{ v: "19", l: "must-have requirements" }, { v: "≤ 1 h", l: "rework per client (target)" }]
+    },
     pillar: "fintech",
     icon: "law",
     name: "Rule Watch",
@@ -105,6 +110,11 @@ window.PROJECTS = [
   },
   {
     id: "hrtech-platform",
+    card: {
+      problem: "Egyptian payroll is regulated, and one bad payslip loses a client.",
+      built: "Payroll, leave and access control traced from vision to user stories, with build-vs-buy calls.",
+      stats: [{ v: "3", l: "delivery portfolios" }, { v: "99%", l: "runs with zero corrections (target)" }]
+    },
     pillar: "fintech",
     icon: "payslip",
     name: "HR-tech platform: payroll, leave and access control",
@@ -162,6 +172,11 @@ window.PROJECTS = [
   },
   {
     id: "ijar",
+    card: {
+      problem: "Owners abroad can't vet tenants, and nothing agreed is written down.",
+      built: "A WhatsApp agreement, payment and settlement ledger, run by hand before any code.",
+      stats: [{ v: "½ month", l: "fee, paid only at move-in" }, { v: "38", l: "user and market sources" }]
+    },
     pillar: "fintech",
     icon: "key",
     name: "Ijar: re-letting a flat from abroad",
@@ -221,6 +236,11 @@ window.PROJECTS = [
   /* ───────────── AI AGENTS & EVALS ───────────── */
   {
     id: "nova",
+    card: {
+      problem: "60% of 45,000 monthly bank contacts are the same three questions.",
+      built: "A read-only AI agent that answers from the customer's own records, in three languages.",
+      stats: [{ v: "106", l: "release-test cases" }, { v: "13/13", l: "fraud cases routed (synthetic)" }]
+    },
     pillar: "ai",
     icon: "agent",
     name: "Nova Support Copilot",
@@ -283,6 +303,11 @@ window.PROJECTS = [
   },
   {
     id: "fortyguard",
+    card: {
+      problem: "The temperature data is sound, but the dashboard makes it look wrong.",
+      built: "A hands-on test of dashboard, API and MCP, traced to four root causes and ten fixes.",
+      stats: [{ v: "159", l: "checks logged" }, { v: "0", l: "serious issues in the AI agent" }]
+    },
     pillar: "ai",
     icon: "thermo",
     name: "FortyGuard: Dashboard, API and MCP evaluation",
@@ -344,6 +369,11 @@ window.PROJECTS = [
   /* ───────────── ANALYTICS PRODUCTS ───────────── */
   {
     id: "university-eval",
+    card: {
+      problem: "Teaching evaluations sit in spreadsheets, and written comments go unread.",
+      built: "An SSIS pipeline into a SQL warehouse, a sentiment model and Power BI dashboards.",
+      stats: [{ v: "1", l: "warehouse replacing scattered sheets" }, { v: "3", l: "sentiment classes per comment" }]
+    },
     pillar: "analytics",
     icon: "campus",
     name: "University teaching-evaluation system",
@@ -387,6 +417,11 @@ window.PROJECTS = [
   },
   {
     id: "olist",
+    card: {
+      problem: "Marketplace orders with data-quality problems hide where revenue comes from.",
+      built: "SQL cleaning, ten business questions, customer segments and a six-month forecast.",
+      stats: [{ v: "10", l: "business questions answered" }, { v: "6 mo", l: "sales forecast by category" }]
+    },
     pillar: "analytics",
     icon: "bag",
     name: "Olist marketplace analysis",
@@ -424,6 +459,11 @@ window.PROJECTS = [
   /* ───────────── MORE PRODUCT WORK (outside the three pillars) ───────────── */
   {
     id: "checkout",
+    card: {
+      problem: "A 7.00 fee the buyer never chose, shown only on the last page.",
+      built: "Evidence from three angles, ICE-ranked fixes and three feature-flagged releases.",
+      stats: [{ v: "26", l: "findings on 11 screens" }, { v: "3", l: "releases with a rollback rule" }]
+    },
     pillar: "more",
     icon: "cart",
     name: "Demo Web Shop: checkout for first-time buyers",
@@ -468,6 +508,11 @@ window.PROJECTS = [
   },
   {
     id: "oasis",
+    card: {
+      problem: "Paid memberships ask regular customers to pay for loyalty.",
+      built: "Free earned status, an automatic late-order credit and a capped reward cost.",
+      stats: [{ v: "AED 9.18", l: "reward cost cap per order" }, { v: "19", l: "documents traced" }]
+    },
     pillar: "more",
     icon: "star",
     name: "Oasis Regulars: earned loyalty for quick-commerce",

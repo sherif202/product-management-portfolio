@@ -104,7 +104,11 @@
     <a class="card" data-p="${esc(p.pillar)}" href="case.html?p=${encodeURIComponent(p.id)}">
       <div class="card-top"><span class="tile">${icon(p.icon)}</span><span class="org">${esc(p.org)}</span></div>
       <h4>${esc(p.name)}</h4>
-      <p class="line">${esc(p.line)}</p>
+      ${p.card ? `
+      <div class="pb"><span class="pb-k prob">Problem</span><p>${esc(p.card.problem)}</p></div>
+      <div class="pb"><span class="pb-k built">What I built</span><p>${esc(p.card.built)}</p></div>
+      <div class="stats">${p.card.stats.map(s => `<div><b>${esc(s.v)}</b><span>${esc(s.l)}</span></div>`).join('')}</div>`
+      : `<p class="line">${esc(p.line)}</p>`}
       <ul class="tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
       ${p.also ? `<span class="also">Also ${esc(pillarName(p.also))}</span>` : ''}
       <div class="card-foot"><span class="stage">${esc(p.stage)}</span><span class="go">Read case study</span></div>
