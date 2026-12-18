@@ -3,176 +3,135 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Product Management Portfolio, Sherif Hilal</title>
-<meta name="description" content="Product case studies by Sherif Hilal: each one taken from research to a PRD, a prototype and a roadmap.">
+<title>Sherif Hilal · Technical & AI Product Manager</title>
+<meta name="description" content="Product case studies across Fintech, AI Agents & Evals and Analytics Products, each with the user problem, the trade-offs, the artifacts and the KPIs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --paper: #F2F5F1;
-    --sheet: #FFFFFF;
-    --ink: #13242B;
-    --soft: #51636A;
-    --line: #CBD5CF;
-    --nile: #0C5C57;
-    --nile-deep: #083F3C;
-    --saffron: #F0B429;
-    --saffron-wash: #FFF4D2;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font: 400 17px/1.55 "IBM Plex Sans", system-ui, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: var(--nile); text-underline-offset: 3px; }
-  a:focus-visible, summary:focus-visible { outline: 3px solid var(--saffron); outline-offset: 3px; border-radius: 2px; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
-
-  /* Opening */
-  .open { background: var(--nile-deep); color: #EAF3EF; padding: 28px 0 72px; }
-  .open nav { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 15px; }
-  .open nav a { color: #EAF3EF; }
-  .open nav strong { font-weight: 600; }
-  .open h1 {
-    font: 700 clamp(2.3rem, 6.2vw, 4.6rem)/1.02 "Bricolage Grotesque", sans-serif;
-    letter-spacing: -0.025em;
-    margin: 84px 0 0;
-    max-width: 17ch;
-  }
-  .open p { max-width: 58ch; margin: 28px 0 0; font-size: 1.12rem; color: #C7DAD3; }
-  .chain { display: flex; flex-wrap: wrap; gap: 0; margin: 44px 0 0; padding: 0; list-style: none; font: 600 1rem "Bricolage Grotesque", sans-serif; }
-  .chain li { padding: 9px 18px 9px 26px; background: #0F6B64; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%); margin-right: -4px; }
-  .chain li:first-child { clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%); padding-left: 16px; }
-  .chain li:last-child { background: var(--saffron); color: var(--ink); }
-
-  /* Groups */
-  .group { padding: 64px 0 8px; }
-  .group-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px; align-items: end; border-bottom: 2px solid var(--ink); padding-bottom: 16px; }
-  .group-head h2 { font: 700 clamp(1.7rem, 3.4vw, 2.4rem)/1.05 "Bricolage Grotesque", sans-serif; letter-spacing: -0.02em; margin: 0; }
-  .group-head h2 span { font: 500 0.8em "IBM Plex Sans Arabic", sans-serif; color: var(--nile); margin-inline-start: 10px; }
-  .group-head p { margin: 0; color: var(--soft); font-size: 0.98rem; max-width: 62ch; }
-
-  /* Product */
-  .product { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px; padding: 36px 0; border-bottom: 1px solid var(--line); }
-  .cover { display: block; background: var(--sheet); border: 1px solid var(--line); align-self: start; }
-  .cover img { display: block; width: 100%; height: auto; }
-  .cover.blank { aspect-ratio: 16 / 10; display: grid; place-content: center; padding: 20px; background: var(--nile); color: #EAF3EF; border: 0; text-decoration: none; font: 700 1.7rem/1.05 "Bricolage Grotesque", sans-serif; letter-spacing: -0.02em; }
-  .product h3 { font: 700 1.55rem/1.15 "Bricolage Grotesque", sans-serif; letter-spacing: -0.015em; margin: 0; }
-  .line { font-size: 1.14rem; line-height: 1.45; margin: 10px 0 0; max-width: 56ch; }
-  .detail { color: var(--soft); margin: 12px 0 0; max-width: 64ch; }
-  .facts { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .facts li { background: var(--sheet); border: 1px solid var(--line); padding: 5px 11px; font-size: 0.9rem; border-radius: 3px; }
-  .status { margin: 20px 0 0; padding: 10px 14px; background: var(--saffron-wash); border-inline-start: 4px solid var(--saffron); font-size: 0.95rem; max-width: 64ch; }
-  .status b { font-weight: 600; }
-  .role { margin: 6px 0 0; color: var(--soft); font-size: 0.95rem; }
-  .pieces { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
-  .pieces a, .pieces span { display: inline-block; padding: 9px 15px; border-radius: 3px; font-weight: 500; font-size: 0.97rem; }
-  .pieces a { background: var(--nile); color: #fff; text-decoration: none; }
-  .pieces a:hover { background: var(--nile-deep); }
-  .pieces span { border: 1px dashed #93A39B; color: var(--soft); }
-
-  footer { padding: 56px 0 72px; color: var(--soft); font-size: 0.95rem; }
-  footer p { max-width: 70ch; margin: 0 0 10px; }
-
-  @media (max-width: 760px) {
-    .group-head, .product { grid-template-columns: 1fr; gap: 16px; }
-    .open h1 { margin-top: 56px; }
-    .cover.blank { aspect-ratio: 16 / 7; }
-  }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
 <header class="open">
   <div class="wrap">
     <nav>
-      <strong>Sherif Hilal, product management portfolio</strong>
-      <a href="https://github.com/sherif202">GitHub profile</a>
+      <strong>Sherif Hilal</strong>
+      <div><a href="#work">Work</a><a href="#toolkit">Toolkit</a><a href="https://github.com/sherif202">GitHub</a></div>
     </nav>
-    <h1>I take one product problem from research to a roadmap.</h1>
-    <p>Product manager working on Egyptian and Gulf products: payroll, banking support, rentals and quick-commerce. Each case study below says plainly what was built, what was tested, and what is still an assumption.</p>
-    <ul class="chain" aria-label="How each case study runs">
-      <li>Research</li><li>Problem</li><li>PRD</li><li>Prototype</li><li>Roadmap</li>
-    </ul>
+    <h1>Technical &amp; AI Product Manager: user empathy, system architecture and commercial strategy in one seat.</h1>
+    <p class="sub">My background in engineering and B2B commercial work means I read an architecture diagram and a sales pipeline with the same care. I bring that to AI agents, data products and core product execution, from discovery and PRDs to evaluation suites, KPI trees and release plans.</p>
+    <div class="filters" role="group" aria-label="Filter work by pillar" id="filters"></div>
   </div>
 </header>
 
-<main class="wrap" id="work">
-  <noscript><p style="padding:48px 0">This page lists the case studies with JavaScript. The same list is in the <a href="README.md">README</a>, and the PDFs are in the <a href="case-studies/">case-studies</a> folder.</p></noscript>
+<main>
+  <section class="sec wrap" id="work" aria-labelledby="work-h">
+    <div class="sec-head">
+      <h2 id="work-h">Work by pillar</h2>
+      <p>Each card opens a case study in the same four parts: the user problem, the trade-offs, the artifacts and the KPIs.</p>
+    </div>
+    <div class="pillars" id="pillars"></div>
+  </section>
+
+  <section class="sec wrap" id="toolkit" aria-labelledby="tk-h">
+    <div class="sec-head">
+      <h2 id="tk-h">The Joker toolkit</h2>
+      <p>Four skills I bring to any industry, each shown in the case studies above.</p>
+    </div>
+    <div class="toolkit" id="tools"></div>
+  </section>
+
+  <section class="sec wrap" id="more" aria-labelledby="more-h">
+    <div class="sec-head">
+      <h2 id="more-h">More product work</h2>
+      <p>Case studies and builds outside the three pillars.</p>
+    </div>
+    <div class="more" id="morelist"></div>
+  </section>
+
+  <noscript><p class="wrap" style="padding:32px 28px">This page lists the case studies with JavaScript. The same list is in the <a href="https://github.com/sherif202/product-management-portfolio#readme">README</a>.</p></noscript>
 </main>
 
 <footer class="wrap">
-  <p>Some links open documents hosted on claude.ai or Google Stitch. The PDFs on this site hold the full case study for each product.</p>
-  <p>Sherif Hilal, 2026. <a href="https://github.com/sherif202">github.com/sherif202</a></p>
+  <p>Targets are labelled as targets and results as results. Where a project had no real users or data, it says so.</p>
+  <p>Some artifacts open on claude.ai or Google Stitch. Company names are used only to identify the product reviewed; no project here is affiliated with or endorsed by them.</p>
+  <p>Sherif Hilal, 2026 · <a href="https://github.com/sherif202">github.com/sherif202</a></p>
 </footer>
 
-<script src="products.js"></script>
+<script src="assets/icons.js"></script>
+<script src="data.js"></script>
 <script>
-(function () {
-  var main = document.getElementById('work');
-  function el(tag, cls, text) {
-    var n = document.createElement(tag);
-    if (cls) n.className = cls;
-    if (text != null) n.textContent = text;
-    return n;
-  }
-  function external(a, url) {
-    if (/^https?:/.test(url)) { a.target = '_blank'; a.rel = 'noopener'; }
-  }
-  (window.PORTFOLIO || []).forEach(function (g) {
-    var section = el('section', 'group');
-    var head = el('div', 'group-head');
-    var h2 = el('h2', null, g.group);
-    if (g.arabic) { var ar = el('span', null, g.arabic); ar.lang = 'ar'; ar.dir = 'rtl'; h2.appendChild(ar); }
-    head.appendChild(h2);
-    head.appendChild(el('p', null, g.about || ''));
-    section.appendChild(head);
+{
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const P = window.PILLARS, J = window.PROJECTS;
+  const byId = Object.fromEntries(J.map(p => [p.id, p]));
+  const pillarName = id => (P.find(p => p.id === id) || {}).name || '';
 
-    g.products.forEach(function (p) {
-      var art = el('article', 'product');
-      var first = (p.pieces || []).filter(function (x) { return x.url; })[0];
-      var cover = el(first ? 'a' : 'div', 'cover' + (p.cover ? '' : ' blank'));
-      if (first) { cover.href = first.url; external(cover, first.url); cover.setAttribute('aria-label', p.name + ': ' + first.label); }
-      if (p.cover) {
-        var img = el('img'); img.src = p.cover; img.alt = 'First page of the ' + p.name + ' case study'; img.loading = 'lazy';
-        cover.appendChild(img);
-      } else { cover.textContent = p.name; }
-      art.appendChild(cover);
+  const card = p => `
+    <a class="card" data-p="${esc(p.pillar)}" href="case.html?p=${encodeURIComponent(p.id)}">
+      <div class="card-top"><span class="tile">${icon(p.icon)}</span><span class="org">${esc(p.org)}</span></div>
+      <h4>${esc(p.name)}</h4>
+      <p class="line">${esc(p.line)}</p>
+      <ul class="tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+      ${p.also ? `<span class="also">Also ${esc(pillarName(p.also))}</span>` : ''}
+      <div class="card-foot"><span class="stage">${esc(p.stage)}</span><span class="go">Read case study</span></div>
+    </a>`;
 
-      var body = el('div');
-      body.appendChild(el('h3', null, p.name));
-      if (p.role) body.appendChild(el('p', 'role', p.role));
-      body.appendChild(el('p', 'line', p.line));
-      if (p.detail) body.appendChild(el('p', 'detail', p.detail));
-      if (p.facts && p.facts.length) {
-        var ul = el('ul', 'facts');
-        p.facts.forEach(function (f) { ul.appendChild(el('li', null, f)); });
-        body.appendChild(ul);
-      }
-      if (p.status) {
-        var st = el('p', 'status'); st.appendChild(el('b', null, 'Where it stands: ')); st.appendChild(document.createTextNode(p.status));
-        body.appendChild(st);
-      }
-      var pieces = el('ul', 'pieces');
-      (p.pieces || []).forEach(function (x) {
-        var li = el('li'), node;
-        if (x.url) { node = el('a', null, x.label); node.href = x.url; external(node, x.url); }
-        else { node = el('span', null, x.label + ': not built yet'); }
-        li.appendChild(node); pieces.appendChild(li);
-      });
-      body.appendChild(pieces);
-      art.appendChild(body);
-      section.appendChild(art);
-    });
-    main.appendChild(section);
+  const slot = pl => `
+    <div class="card slot" data-p="${esc(pl.id)}">
+      <svg class="bp" viewBox="0 0 320 170" role="img" aria-label="Blueprint sketch of a future ${esc(pl.name)} case study">${BLUEPRINTS[pl.id]}</svg>
+      <span class="pill">${esc(pl.slot.badge)}</span>
+      <h4>${esc(pl.slot.title)}</h4>
+      <p class="line">Planned scope once published:</p>
+      <ul>${pl.slot.scope.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+    </div>`;
+
+  document.getElementById('pillars').innerHTML = P.map(pl => {
+    const items = J.filter(p => p.pillar === pl.id);
+    const showSlot = items.length === 0 || pl.slot.showAlways;
+    const n = items.length;
+    return `
+      <section class="pillar" data-p="${esc(pl.id)}" data-pillar="${esc(pl.id)}" aria-label="${esc(pl.name)}">
+        <div class="p-head"><span class="badge-ico">${icon(pl.id)}</span><h3>${esc(pl.name)}</h3><p>${esc(pl.competency)}</p>
+          <span class="count">${n ? n + (n === 1 ? ' case study' : ' case studies') : 'Case study in development'}</span></div>
+        <div class="cards">${items.map(card).join('')}${showSlot ? slot(pl) : ''}</div>
+      </section>`;
+  }).join('');
+
+  document.getElementById('tools').innerHTML = window.TOOLKIT.map(t => `
+    <article class="tool"><span class="tile">${icon(t.icon)}</span><h3>${esc(t.name)}</h3><p>${esc(t.line)}</p>
+      <p class="seen">Seen in: ${t.proof.filter(id => byId[id]).map(id => `<a href="case.html?p=${encodeURIComponent(id)}">${esc(byId[id].name.split(':')[0])}</a>`).join(', ')}</p></article>`).join('');
+
+  document.getElementById('morelist').innerHTML =
+    J.filter(p => p.pillar === 'more').map(card).join('') +
+    window.SIDE_BUILDS.map(s => `
+      <a class="card" data-p="more" href="${esc(s.url)}" target="_blank" rel="noopener">
+        <div class="card-top"><span class="tile">${icon(s.icon)}</span><span class="org">Side build · code on GitHub</span></div>
+        <h4>${esc(s.name)}</h4><p class="line">${esc(s.line)}</p>
+        <div class="card-foot"><span class="stage">Interface only</span><span class="go">View code</span></div>
+      </a>`).join('');
+
+  /* Filter pills, kept in the URL hash so a filtered view can be shared */
+  const opts = [{ id: 'all', name: 'All Pillars', ico: null }].concat(P.map(p => ({ id: p.id, name: p.name, ico: p.id })));
+  const bar = document.getElementById('filters');
+  bar.innerHTML = opts.map(o => `<button type="button" data-f="${o.id}" aria-pressed="false">${o.ico ? icon(o.ico) : ''}${esc(o.name)}</button>`).join('');
+  const grid = document.getElementById('pillars');
+  function apply(f, scroll) {
+    if (!opts.some(o => o.id === f)) f = 'all';
+    bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
+    grid.classList.toggle('single', f !== 'all');
+    grid.querySelectorAll('.pillar').forEach(s => { s.hidden = f !== 'all' && s.dataset.pillar !== f; });
+    if (scroll) document.getElementById('work').scrollIntoView({ block: 'start' });
+  }
+  bar.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const f = b.dataset.f;
+    history.replaceState(null, '', f === 'all' ? location.pathname : '#' + f);
+    apply(f, true);
   });
-})();
+  apply((location.hash || '').slice(1), false);
+  window.addEventListener('hashchange', () => apply(location.hash.slice(1), false));
+}
 </script>
 </body>
 </html>
