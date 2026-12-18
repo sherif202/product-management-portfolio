@@ -2,6 +2,9 @@
   Portfolio content. Everything on the home page and every case page
   (case.html?p=<id>) is built from this file.
 
+  After any edit here, raise the ?v= number on the data.js, site.css and
+  icons.js links in index.html and case.html so browsers load the new copy.
+
   To add a project: copy one block in PROJECTS, give it a new id, set its
   pillar ("fintech", "ai" or "analytics"; or "more" for work outside the
   three pillars) and fill the four case sections. A pillar with no
