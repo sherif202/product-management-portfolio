@@ -18,9 +18,22 @@
       <strong>Sherif Hilal</strong>
       <div><a href="#work">Work</a><a href="#toolkit">Toolkit</a><a href="https://github.com/sherif202">GitHub</a></div>
     </nav>
-    <h1>Technical &amp; AI Product Manager: user empathy, system architecture and commercial strategy in one seat.</h1>
-    <p class="sub">My background in engineering and B2B commercial work means I read an architecture diagram and a sales pipeline with the same care. I bring that to AI agents, data products and core product execution, from discovery and PRDs to evaluation suites, KPI trees and release plans.</p>
-    <div class="filters" role="group" aria-label="Filter work by pillar" id="filters"></div>
+    <div class="hero">
+      <div class="hero-text">
+        <h1>Technical &amp; AI Product Manager</h1>
+        <p class="tagline">Bridging user empathy, system architecture and commercial strategy.</p>
+        <p class="sub">My background in engineering and B2B commercial work means I read an architecture diagram and a sales pipeline with the same care. I bring that to AI agents, data products and core product execution, from discovery and PRDs to evaluation suites, KPI trees and release plans.</p>
+      </div>
+      <ul class="bridges" aria-label="What I bring">
+        <li><span class="tile" data-ico="ear"></span><div><b>User empathy</b><span>Discovery, personas and journey maps, with every claim marked as evidence or assumption.</span></div></li>
+        <li><span class="tile" data-ico="schema"></span><div><b>System architecture</b><span>PRDs engineers can build from: data flows, build-vs-buy calls, guardrails and evaluations.</span></div></li>
+        <li><span class="tile" data-ico="handshake"></span><div><b>Commercial strategy</b><span>ROI models, unit economics, pricing and rollout gates that legal and finance sign off.</span></div></li>
+      </ul>
+    </div>
+    <div class="filter-strip">
+      <p id="filter-label">Browse my work by pillar</p>
+      <div class="filters" role="group" aria-labelledby="filter-label" id="filters"></div>
+    </div>
   </div>
 </header>
 
@@ -110,6 +123,8 @@
         <h4>${esc(s.name)}</h4><p class="line">${esc(s.line)}</p>
         <div class="card-foot"><span class="stage">Interface only</span><span class="go">View code</span></div>
       </a>`).join('');
+
+  document.querySelectorAll('[data-ico]').forEach(el => { el.innerHTML = icon(el.dataset.ico); });
 
   /* Filter pills, kept in the URL hash so a filtered view can be shared */
   const opts = [{ id: 'all', name: 'All Pillars', ico: null }].concat(P.map(p => ({ id: p.id, name: p.name, ico: p.id })));

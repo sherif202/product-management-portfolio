@@ -35,14 +35,23 @@ h1, h2, h3 { font-family: "Bricolage Grotesque", sans-serif; letter-spacing: -0.
 [data-p="more"]      { --acc: var(--soft); --wash: #E8ECE9; }
 
 /* ── Opening band ── */
-.open { background: var(--nile-deep); color: #EAF3EF; padding: 26px 0 44px; }
+.open { background: var(--nile-deep); color: #EAF3EF; padding: 26px 0 30px; }
 .open nav { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; font-size: 15px; }
 .open nav strong { font-weight: 600; }
 .open nav div { display: flex; gap: 20px; flex-wrap: wrap; }
 .open nav a { color: #EAF3EF; }
-.open h1 { font-size: clamp(2.1rem, 5.2vw, 3.9rem); line-height: 1.04; font-weight: 700; margin-top: 64px; max-width: 20ch; }
-.open .sub { max-width: 62ch; margin: 22px 0 0; font-size: 1.1rem; color: #C7DAD3; }
-.filters { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: center; margin-top: 56px; }
+.open h1 { font-size: clamp(2.3rem, 5vw, 3.7rem); line-height: 1.04; font-weight: 700; max-width: 14ch; }
+.tagline { margin: 16px 0 0; font-size: clamp(1.15rem, 2vw, 1.4rem); line-height: 1.35; color: #F5E3B0; max-width: 34ch; }
+.open .sub { max-width: 56ch; margin: 20px 0 0; font-size: 1.04rem; line-height: 1.65; color: #C7DAD3; }
+.bridges { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.bridges li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: start; padding: 16px 18px; border-radius: 10px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); }
+.bridges .tile { background: rgba(240,180,41,.16); color: var(--saffron); }
+.bridges b { display: block; font: 600 1.08rem "Bricolage Grotesque", sans-serif; color: #FFFFFF; margin-bottom: 3px; }
+.bridges span:not(.tile) { font-size: 0.95rem; line-height: 1.5; color: #C7DAD3; }
+.filter-strip { display: flex; align-items: center; gap: 14px 22px; flex-wrap: wrap; margin-top: 44px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.18); }
+.filter-strip p { margin: 0; font-weight: 600; color: #EAF3EF; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; }
 .filters button {
   font: 500 15px "IBM Plex Sans", sans-serif; color: #EAF3EF; background: transparent;
   border: 1.5px solid #4E8C86; border-radius: 999px; padding: 10px 18px; min-height: 44px; cursor: pointer;
@@ -163,6 +172,7 @@ td:nth-child(2) { font-weight: 600; }
 .pager a { font-weight: 600; }
 
 @media (max-width: 1000px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .pillars { grid-template-columns: minmax(0, 1fr); }
   .toolkit { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -173,7 +183,8 @@ td:nth-child(2) { font-weight: 600; }
 }
 @media (max-width: 600px) {
   .wrap { padding: 0 18px; }
-  .open h1 { margin-top: 40px; }
+  .hero { margin-top: 36px; }
+  .filter-strip { margin-top: 32px; }
   .toolkit, .more { grid-template-columns: minmax(0, 1fr); }
   .stack thead { display: none; }
   .stack tr { display: grid; padding: 8px 0; border-bottom: 1px solid var(--line); }
