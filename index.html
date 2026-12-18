@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=6">
+<link rel="stylesheet" href="assets/site.css?v=7">
 </head>
 <body>
 
@@ -69,7 +69,7 @@
   <section class="sec wrap" id="toolkit" aria-labelledby="tk-h">
     <div class="sec-head">
       <h2 id="tk-h">Skills I bring to any team</h2>
-      <p>Four skills I bring to any industry, each shown in the case studies above.</p>
+      <p>Four skills that transfer to any industry, each backed by a case study above.</p>
     </div>
     <div class="toolkit" id="tools"></div>
   </section>
@@ -91,8 +91,8 @@
   <p>Sherif Hilal, 2026 · <a href="https://github.com/sherif202">github.com/sherif202</a></p>
 </footer>
 
-<script src="assets/icons.js?v=6"></script>
-<script src="data.js?v=6"></script>
+<script src="assets/icons.js?v=7"></script>
+<script src="data.js?v=7"></script>
 <script>
 {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -136,8 +136,13 @@
   }).join('');
 
   document.getElementById('tools').innerHTML = window.TOOLKIT.map(t => `
-    <article class="tool"><span class="tile">${icon(t.icon)}</span><h3>${esc(t.name)}</h3><p>${esc(t.line)}</p>
-      <p class="seen">Seen in: ${t.proof.filter(id => byId[id]).map(id => `<a href="case.html?p=${encodeURIComponent(id)}">${esc(byId[id].name.split(':')[0])}</a>`).join(', ')}</p></article>`).join('');
+    <article class="tool">
+      <div class="tool-top"><span class="tile">${icon(t.icon)}</span><h3>${esc(t.name)}</h3></div>
+      <p class="outcome">${esc(t.outcome)}</p>
+      <div class="tstat"><b>${esc(t.stat.v)}</b><span>${esc(t.stat.l)}</span></div>
+      <div><span class="tk">Methods</span><ul class="mchips">${t.methods.map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>
+      <div><span class="tk">Proven in</span><ul class="proof">${t.proof.filter(id => byId[id]).map(id => `<li data-p="${esc(byId[id].pillar)}"><a href="case.html?p=${encodeURIComponent(id)}"><span class="mini">${icon(byId[id].icon)}</span>${esc(byId[id].name.split(':')[0])}</a></li>`).join('')}</ul></div>
+    </article>`).join('');
 
   document.getElementById('morelist').innerHTML =
     J.filter(p => p.pillar === 'more').map(card).join('') +

@@ -144,10 +144,20 @@ a.card:hover { border-color: var(--acc); box-shadow: 0 0 0 1px var(--acc); }
 .toolkit { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .tool { background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: grid; gap: 10px; align-content: start; }
 .tool .tile { background: var(--saffron-wash); color: #8A5A00; }
-.tool h3 { font-size: 1.08rem; letter-spacing: -0.01em; }
-.tool p { margin: 0; font-size: 0.93rem; color: #2C3D44; }
-.tool .seen { font-size: 0.85rem; color: var(--soft); }
-.tool .seen a { white-space: nowrap; }
+.tool-top { display: flex; align-items: center; gap: 12px; }
+.tool h3 { font-size: 1.08rem; line-height: 1.25; letter-spacing: -0.01em; }
+.outcome { margin: 0; font-size: 0.97rem; font-weight: 500; color: var(--ink); line-height: 1.45; }
+.tstat { background: var(--saffron-wash); border-radius: 8px; padding: 9px 12px; display: grid; gap: 2px; }
+.tstat b { font: 700 1.35rem/1.1 "Bricolage Grotesque", sans-serif; color: #8A5A00; }
+.tstat span { font-size: 0.8rem; line-height: 1.35; color: var(--soft); }
+.tk { display: block; font-size: 0.8rem; font-weight: 600; color: var(--soft); margin-bottom: 6px; }
+.mchips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.mchips li { font-size: 0.8rem; padding: 3px 9px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); }
+.proof { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.proof a { display: inline-flex; align-items: center; gap: 8px; font-size: 0.88rem; font-weight: 500; text-decoration: none; color: var(--ink); }
+.proof a:hover { color: var(--acc); text-decoration: underline; }
+.proof .mini { width: 26px; height: 26px; border-radius: 7px; background: var(--wash); color: var(--acc); display: grid; place-items: center; flex: none; }
+.proof .mini .ico { width: 16px; height: 16px; }
 
 /* ── More work ── */
 .more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }

@@ -577,25 +577,33 @@ window.TOOLKIT = [
   {
     name: "Discovery & User Empathy",
     icon: "ear",
-    line: "Personas, jobs to be done, journey maps, surveys and five whys, with every claim tagged as evidence or assumption.",
+    outcome: "The team builds for a real person, not a guess.",
+    stat: { v: "38", l: "user and market sources in Ijar's evidence library" },
+    methods: ["Personas & jobs to be done", "Journey maps", "Surveys & interviews", "Evidence vs assumption tags"],
     proof: ["ijar", "nova", "checkout"]
   },
   {
     name: "Technical PRDs & Data Systems",
     icon: "schema",
-    line: "PRDs with Given/When/Then criteria, build-vs-buy calls, non-functional requirements and data pipelines engineers can build from.",
+    outcome: "Engineers can build from the spec without another meeting.",
+    stat: { v: "19", l: "must-have requirements with Given/When/Then in Rule Watch" },
+    methods: ["Given/When/Then criteria", "Build vs buy", "Non-functional requirements", "SQL & data pipelines"],
     proof: ["rule-watch", "hrtech-platform", "university-eval"]
   },
   {
     name: "AI Evaluation & Guardrails",
     icon: "shield",
-    line: "Release test suites, grounding and fraud-recall metrics, shadow runs, kill switches and hands-on agent and MCP evaluation.",
+    outcome: "An agent ships only when tests show it is safe.",
+    stat: { v: "106", l: "release-test cases in Nova Support Copilot" },
+    methods: ["Test suites & rubrics", "Grounding & recall metrics", "Shadow runs", "Kill switch & human handoff"],
     proof: ["nova", "fortyguard"]
   },
   {
     name: "Commercial & Stakeholder Alignment",
     icon: "handshake",
-    line: "ROI models, unit economics, pricing caps, ICE ranking and rollout gates, with legal and finance in the room early.",
+    outcome: "Every feature has a business case finance can check.",
+    stat: { v: "EGP 2,550", l: "contribution per re-let in Ijar's unit economics" },
+    methods: ["ROI & unit economics", "Pricing caps", "ICE prioritisation", "Rollout gates with legal"],
     proof: ["nova", "ijar", "oasis"]
   }
 ];
